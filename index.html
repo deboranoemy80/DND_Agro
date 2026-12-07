@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DND Agro — Gestão Comercial &amp; Escoamento para Propriedades Rurais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-bg: #efe6d5;
+      --paper-surface: #f7f1e5;
+      --paper-card: #fbf7ef;
+      --forest-deep: #1e3327;
+      --forest-mid: #2c4938;
+      --terracotta: #8a4324;
+      --terracotta-dark: #683018;
+      --soil-ink: #231d16;
+      --soil-muted: #5c5142;
+      --gold-vintage: #b0862d;
+      --gold-light: #d6ad52;
+      --border-vintage: 1px solid rgba(35, 29, 22, 0.22);
+      --border-agro: 1px solid rgba(44, 73, 56, 0.28);
+      --shadow-paper: 0 10px 28px rgba(35, 29, 22, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--soil-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(176, 134, 45, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(44, 73, 56, 0.09), transparent 45%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(35, 29, 22, 0.022) 0px,
+          rgba(35, 29, 22, 0.022) 1px,
+          transparent 1px,
+          transparent 5px
+        );
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.05em;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    .vintage-frame {
+      border: 1.5px solid var(--forest-mid);
+      outline: 1px solid rgba(176, 134, 45, 0.55);
+      outline-offset: -7px;
+      box-shadow: var(--shadow-paper);
+    }
+
+    /* Barra superior */
+    .top-almanac-bar {
+      background: var(--forest-deep);
+      color: var(--paper-surface);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(214, 173, 82, 0.35);
+    }
+
+    .top-almanac-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(247, 241, 229, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--forest-mid);
+      box-shadow: 0 4px 16px rgba(35, 29, 22, 0.07);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--soil-ink);
+    }
+
+    .brand-logo-slot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--forest-mid);
+      box-shadow: inset 0 0 0 2px var(--gold-light);
+      background: var(--forest-deep);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--forest-deep);
+      letter-spacing: 0.1em;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav.main-nav > a,
+    .dropdown-toggle {
+      color: var(--soil-ink);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 6px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s ease;
+    }
+
+    nav.main-nav > a:hover,
+    .dropdown-toggle:hover {
+      color: var(--terracotta);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 255px;
+      background: var(--paper-card);
+      border: 1.5px solid var(--forest-mid);
+      box-shadow: 0 14px 28px rgba(35, 29, 22, 0.16);
+      padding: 8px 0;
+      display: none;
+      z-index: 90;
+      border-radius: 2px;
+    }
+
+    .dropdown.open .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-label {
+      padding: 6px 14px 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-vintage);
+    }
+
+    .dropdown-menu button,
+    .dropdown-menu a {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      color: var(--soil-ink);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .dropdown-menu button:hover,
+    .dropdown-menu a:hover {
+      background: rgba(44, 73, 56, 0.1);
+      color: var(--forest-deep);
+    }
+
+    .tag-pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: rgba(138, 67, 36, 0.12);
+      color: var(--terracotta);
+      border: 1px solid rgba(138, 67, 36, 0.25);
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border-vintage);
+      margin: 6px 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Ícone e Status do Usuário Logado no Canto Superior */
+    .user-status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--forest-deep);
+      color: var(--paper-surface);
+      border: 1.5px solid var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .user-avatar-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      color: var(--forest-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.75rem;
+      position: relative;
+    }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      border: 1px solid var(--forest-deep);
+      display: inline-block;
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--paper-surface);
+      border: 1px solid rgba(214, 173, 82, 0.5);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .btn-logout:hover {
+      background: var(--terracotta);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--paper-card);
+      border: 1.5px solid var(--forest-mid);
+      color: var(--forest-deep);
+      padding: 8px 12px;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--paper-surface);
+      border-top: 1px dashed var(--forest-mid);
+      padding: 16px 4% 22px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer a,
+    .mobile-drawer button.mobile-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      padding: 10px 4px;
+      color: var(--soil-ink);
+      text-decoration: none;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(35, 29, 22, 0.12);
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    .mobile-section-title {
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .btn-agro {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--forest-mid), var(--forest-deep));
+      color: var(--paper-surface);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 2px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--forest-deep);
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-agro:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-terracotta {
+      display: inline-block;
+      background: linear-gradient(135deg, #9d4d2a, var(--terracotta));
+      color: var(--paper-surface);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--terracotta-dark);
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: rgba(251, 247, 239, 0.75);
+      color: var(--forest-deep);
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--forest-mid);
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 52px;
+      border-bottom: var(--border-agro);
+    }
+
+    .hero-box {
+      background: linear-gradient(165deg, rgba(251, 247, 239, 0.96), rgba(236, 225, 203, 0.96));
+      padding: clamp(28px, 6vw, 60px);
+      text-align: center;
+    }
+
+    .est-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--gold-vintage);
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      background: rgba(176, 134, 45, 0.1);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4.2vw, 3.1rem);
+      color: var(--soil-ink);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--forest-deep);
+      border-bottom: 2px solid var(--gold-vintage);
+    }
+
+    .hero-lead {
+      max-width: 730px;
+      margin: 0 auto 28px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      color: var(--soil-muted);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      border-top: 1px dashed rgba(35, 29, 22, 0.28);
+      padding-top: 24px;
+      text-align: center;
+    }
+
+    .metric strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      color: var(--terracotta);
+    }
+
+    .metric span {
+      font-size: 0.86rem;
+      color: var(--soil-muted);
+    }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid rgba(35, 29, 22, 0.14);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+
+    .section-kicker {
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.48rem, 3vw, 2.15rem);
+      color: var(--forest-deep);
+      margin-bottom: 12px;
+    }
+
+    .divider-vintage {
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-vintage), var(--forest-mid), var(--gold-vintage), transparent);
+      margin: 0 auto 14px;
+    }
+
+    .section-header p {
+      color: var(--soil-muted);
+      font-size: 0.96rem;
+    }
+
+    .registry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .registry-card {
+      background: var(--paper-surface);
+      border: 1.5px solid rgba(44, 73, 56, 0.35);
+      padding: 22px;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .registry-card.placeholder-slot {
+      border-style: dashed;
+      background: rgba(251, 247, 239, 0.55);
+    }
+
+    .registry-code {
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      letter-spacing: 0.12em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .registry-card h3 {
+      font-size: 1.05rem;
+      color: var(--forest-deep);
+      margin-bottom: 8px;
+    }
+
+    .registry-card p {
+      font-size: 0.88rem;
+      color: var(--soil-muted);
+    }
+
+    /* Painel de Registros Salvos (para o administrador/gestor ver os dados capturados) */
+    .admin-panel {
+      background: var(--paper-card);
+      border: 1.5px solid var(--forest-mid);
+      padding: 24px;
+      margin-top: 32px;
+      border-radius: 2px;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .admin-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .records-table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(35, 29, 22, 0.15);
+      text-align: left;
+    }
+
+    th {
+      background: rgba(44, 73, 56, 0.1);
+      color: var(--forest-deep);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--paper-card);
+      border: 1px solid rgba(35, 29, 22, 0.2);
+      border-top: 3px solid var(--forest-mid);
+      padding: 28px;
+      border-radius: 2px;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .card-num {
+      font-family: 'Cinzel', serif;
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--forest-deep);
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--soil-muted);
+      font-size: 0.94rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step-box {
+      background: var(--paper-card);
+      border: 1px solid rgba(35, 29, 22, 0.22);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .step-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .step-box h3 {
+      font-size: 1rem;
+      color: var(--forest-deep);
+      margin-bottom: 8px;
+    }
+
+    .step-box p {
+      font-size: 0.88rem;
+      color: var(--soil-muted);
+    }
+
+    .contact-box {
+      background: var(--paper-card);
+      padding: clamp(28px, 5vw, 48px);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      color: var(--forest-deep);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-info p {
+      color: var(--soil-muted);
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      color: var(--soil-muted);
+      font-size: 0.9rem;
+    }
+
+    .contact-list li {
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(35, 29, 22, 0.22);
+    }
+
+    .contact-list strong {
+      color: var(--terracotta);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--forest-deep);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--paper-surface);
+      border: 1px solid rgba(35, 29, 22, 0.32);
+      color: var(--soil-ink);
+      padding: 11px 13px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      border-radius: 2px;
+    }
+
+    .inline-lookup {
+      display: flex;
+      gap: 8px;
+    }
+
+    .form-status {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--forest-deep);
+      min-height: 20px;
+    }
+
+    .form-error {
+      color: var(--terracotta-dark);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 29, 22, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: min(560px, 100%);
+      background: var(--paper-card);
+      border: 2px solid var(--forest-deep);
+      outline: 1px solid var(--gold-vintage);
+      outline-offset: -6px;
+      padding: 28px;
+      border-radius: 2px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(35, 29, 22, 0.25);
+    }
+
+    .modal-head h3 {
+      font-size: 1.1rem;
+      color: var(--forest-deep);
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid rgba(35, 29, 22, 0.3);
+      color: var(--soil-ink);
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-weight: 700;
+      border-radius: 2px;
+    }
+
+    .modal-desc {
+      font-size: 0.9rem;
+      color: var(--soil-muted);
+      margin-bottom: 16px;
+    }
+
+    footer {
+      padding: 36px 0;
+      text-align: center;
+      color: var(--paper-surface);
+      font-size: 0.85rem;
+      background: var(--forest-deep);
+      border-top: 3px solid var(--gold-vintage);
+    }
+
+    footer strong {
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 1024px) {
+      .registry-grid, .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .steps-grid, .contact-box {
+        grid-template-columns: 1fr;
+      }
+      nav.main-nav,
+      .header-actions .btn-agro {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-metrics, .registry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-almanac-bar">
+    <div class="container top-almanac-inner">
+      <span>CADERNO DE CAMPO &amp; GESTÃO RURAL • DND AGRO</span>
+      <span>LOGIN &amp; CADASTRO: CAR • PRONAF • CNPJ</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-logo-slot" title="DND Agro">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d6ad52" stroke-width="1.7">
+            <path d="M12 3v18M5 8c2.5 0 4.5 1.5 7 3.5C14.5 9.5 16.5 8 19 8M6 15c2.5 0 4.5 1.2 6 2.8 1.5-1.6 3.5-2.8 6-2.8"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">DND AGRO</span>
+          <span class="brand-sub">Gestão &amp; Escoamento Rural</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Menu principal">
+        <a href="#gargalos">Gargalos</a>
+        <a href="#atuacao">Atuação</a>
+        <a href="#metodo">Como Trabalhamos</a>
+
+        <div class="dropdown" id="cadastrosDropdown">
+          <button type="button" class="dropdown-toggle" id="cadastrosBtn" aria-expanded="false" aria-controls="cadastrosMenu">
+            Cadastros <span aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu" id="cadastrosMenu" role="menu">
+            <div class="dropdown-label">Login / Cadastro por Documento</div>
+            <button type="button" data-open-modal="car">
+              <span>Entrar / Cadastrar por CAR</span>
+              <span class="tag-pill">Ambiental</span>
+            </button>
+            <button type="button" data-open-modal="pronaf">
+              <span>Entrar / Cadastrar PRONAF</span>
+              <span class="tag-pill">Familiar</span>
+            </button>
+            <button type="button" data-open-modal="cnpj">
+              <span>Entrar / Cadastrar CNPJ</span>
+              <span class="tag-pill">Empresa</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-label">Outras Opções</div>
+            <button type="button" data-open-modal="outras">
+              <span>Outras Opções de Cadastro</span>
+              <span class="tag-pill">+ Novo</span>
+            </button>
+            <a href="#cadastros">Ver Painel de Cadastros</a>
+          </div>
+        </div>
+
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <!-- Área superior de Login / Status do Usuário Logado -->
+      <div class="header-actions" id="headerAuthArea">
+        <button type="button" class="btn-agro" data-open-modal="cnpj">Fazer Login / Cadastrar</button>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-expanded="false">☰ Menu</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#gargalos" class="mobile-link">Gargalos</a>
+      <a href="#atuacao" class="mobile-link">Atuação</a>
+      <a href="#metodo" class="mobile-link">Como Trabalhamos</a>
+      <a href="#contato" class="mobile-link">Contato</a>
+
+      <div class="mobile-section-title">Login e Cadastros</div>
+      <button type="button" class="mobile-item" data-open-modal="car">
+        <span>Entrar / Cadastrar por CAR</span>
+        <span class="tag-pill">CAR</span>
+      </button>
+      <button type="button" class="mobile-item" data-open-modal="pronaf">
+        <span>Entrar / Cadastrar PRONAF</span>
+        <span class="tag-pill">PRONAF</span>
+      </button>
+      <button type="button" class="mobile-item" data-open-modal="cnpj">
+        <span>Entrar / Cadastrar CNPJ</span>
+        <span class="tag-pill">CNPJ</span>
+      </button>
+      <button type="button" class="mobile-item" data-open-modal="outras">
+        <span>Outras Opções de Cadastro</span>
+        <span class="tag-pill">+ Opções</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-box vintage-frame">
+        <span class="est-badge">Tradição do Campo • Estratégia de Mercado</span>
+        <h1>Produzir bem é metade do caminho. <span>Vender com margem</span> sustenta a fazenda.</h1>
+        <p class="hero-lead">
+          A DND Agro estrutura a gestão comercial de propriedades rurais que enfrentam dificuldades em vendas, dependência de poucos compradores ou perda de margem na porteira.
+        </p>
+        <div class="hero-actions">
+          <a href="#contato" class="btn-agro">Solicitar Avaliação da Propriedade</a>
+          <button type="button" class="btn-terracotta" data-open-modal="cnpj">Login / Cadastro (CAR • PRONAF • CNPJ)</button>
+          <a href="#atuacao" class="btn-outline">Conhecer a Gestão</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>+Canais</strong>
+            <span>Ampliação de compradores e rotas comerciais</span>
+          </div>
+          <div class="metric">
+            <strong>Margem Real</strong>
+            <span>Controle de custos, frete e precificação</span>
+          </div>
+          <div class="metric">
+            <strong>Previsibilidade</strong>
+            <span>Planejamento de safra e giro de caixa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cadastros">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Autenticação &amp; Registro Rural</span>
+        <h2>Login e Cadastros da Propriedade</h2>
+        <div class="divider-vintage"></div>
+        <p>Faça login com dados reais por CAR, PRONAF ou CNPJ para ativar sua sessão e registrar informações da propriedade.</p>
+      </div>
+
+      <div class="registry-grid">
+        <div class="registry-card">
+          <div>
+            <span class="registry-code">01 // CADASTRO AMBIENTAL RURAL</span>
+            <h3>Login / Cadastro por CAR</h3>
+            <p>Vincule o usuário e a propriedade pelo código oficial do CAR (UF-Código IBGE-Hash), área produtiva e município.</p>
+          </div>
+          <button type="button" class="btn-agro" data-open-modal="car">Entrar via CAR</button>
+        </div>
+
+        <div class="registry-card">
+          <div>
+            <span class="registry-code">02 // AGRICULTURA FAMILIAR</span>
+            <h3>Login / Cadastro PRONAF</h3>
+            <p>Informe o número DAP/CAF ativo e linha de enquadramento para identificar a unidade familiar.</p>
+          </div>
+          <button type="button" class="btn-agro" data-open-modal="pronaf">Entrar via PRONAF</button>
+        </div>
+
+        <div class="registry-card">
+          <div>
+            <span class="registry-code">03 // PESSOA JURÍDICA</span>
+            <h3>Login / Cadastro por CNPJ</h3>
+            <p>Consulta dados públicos reais da empresa via API (razão social, município/UF e situação) a partir do CNPJ.</p>
+          </div>
+          <button type="button" class="btn-agro" data-open-modal="cnpj">Entrar via CNPJ</button>
+        </div>
+
+        <div class="registry-card placeholder-slot">
+          <div>
+            <span class="registry-code">04 // EXPANSÃO FUTURA</span>
+            <h3>Outras Opções</h3>
+            <p>Espaço reservado para novas modalidades de login/cadastro (ITR, CCIR, CPF, Cooperado).</p>
+          </div>
+          <button type="button" class="btn-outline" data-open-modal="outras">Outras Opções</button>
+        </div>
+      </div>
+
+      <!-- Painel de Registros Capturados (para você acessar os dados cadastrados e exportar) -->
+      <div class="admin-panel" id="painelRegistros">
+        <div class="admin-panel-head">
+          <div>
+            <span class="section-kicker" style="margin-bottom: 2px;">Acesso aos Dados Cadastrados</span>
+            <h3 style="color: var(--forest-deep); font-size: 1.1rem;">Registros Salvos (<span id="totalRegistrosCount">0</span>)</h3>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-outline" id="exportJsonBtn">Exportar JSON</button>
+            <button type="button" class="btn-outline" id="exportCsvBtn">Exportar CSV</button>
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--soil-muted); margin-bottom: 14px;">
+          Os cadastros feitos abaixo ficam salvos neste navegador para teste e podem ser exportados em JSON/CSV. Para acessar cadastros de qualquer dispositivo de forma permanente, conecte um banco de dados (ex.: Supabase ou Firebase).
+        </p>
+        <div class="records-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Modalidade</th>
+                <th>Responsável / Empresa</th>
+                <th>Documento / Código Real</th>
+                <th>Dados Extraídos / Local</th>
+                <th>Contato</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody">
+              <tr>
+                <td colspan="6" style="text-align: center; color: var(--soil-muted);">Nenhum cadastro registrado ainda.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gargalos">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Onde o Negócio Trava</span>
+        <h2>Dores Comuns na Comercialização Rural</h2>
+        <div class="divider-vintage"></div>
+        <p>Muitas propriedades têm boa produção, mas perdem dinheiro na hora de negociar, escoar ou fechar contratos.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-num">01 // VENDAS</span>
+          <h3>Falta de Rede Comercial</h3>
+          <p>Dependência de atravessadores locais ou poucos compradores, reduzindo o poder de barganha no momento da colheita ou venda.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">02 // MARGEM</span>
+          <h3>Venda Sem Precificação Clara</h3>
+          <p>Fechamento de negócios sem calcular com precisão custos operacionais, armazenagem, logística e ponto de equilíbrio da fazenda.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">03 // FLUXO</span>
+          <h3>Gargalos de Prazo e Entrega</h3>
+          <p>Falta de calendário comercial alinhado à produção, gerando pressão de caixa e vendas apressadas abaixo do potencial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="atuacao">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">A Solução DND Agro</span>
+        <h2>Gestão Prática da Porteira ao Mercado</h2>
+        <div class="divider-vintage"></div>
+        <p>Unimos organização de gestão rural com foco comercial para transformar produção estagnada em vendas recorrentes.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-num">GESTÃO COMERCIAL</span>
+          <h3>Prospecção e Carteira de Compradores</h3>
+          <p>Mapeamos mercados regionais, indústrias, distribuidores e compradores diretos adequados ao perfil e volume da sua propriedade.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">CONTROLE &amp; PREÇO</span>
+          <h3>Estruturação de Margens e Contratos</h3>
+          <p>Organizamos metas de venda, condições comerciais, prazos e indicadores para que cada lote vendido gere resultado real.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">GOVERNANÇA DO NEGÓCIO</span>
+          <h3>Rotina de Decisão e Acompanhamento</h3>
+          <p>Acompanhamento próximo do produtor e da equipe administrativa para eliminar improvisos e dar segurança ao negócio rural.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodo">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Passo a Passo</span>
+        <h2>Como Atuamos na Propriedade</h2>
+        <div class="divider-vintage"></div>
+        <p>Um processo direto, pé no chão e adaptado à realidade de cada operação agrícola ou pecuária.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-tag">I</span>
+          <h3>Levantamento</h3>
+          <p>Analisamos o que é produzido, gargalos atuais de venda, custos e histórico comercial.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-tag">II</span>
+          <h3>Plano Comercial</h3>
+          <p>Definimos canais de venda, metas de escoamento, tabelas de preço e prioridades.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-tag">III</span>
+          <h3>Execução</h3>
+          <p>Apoiamos negociações, organização de propostas, relacionamento e rotina de vendas.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-tag">IV</span>
+          <h3>Revisão Contínua</h3>
+          <p>Ajustamos rotas e estratégias conforme safra, demanda de mercado e caixa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="container">
+      <div class="contact-box vintage-frame">
+        <div class="contact-info">
+          <span class="section-kicker">Fale com a DND Agro</span>
+          <h3>Vamos Organizar as Vendas da Sua Propriedade</h3>
+          <p>
+            Faça login ou preencha os dados ao lado para registrar sua solicitação comercial com os dados da sua conta.
+          </p>
+          <ul class="contact-list">
+            <li><strong>Empresa:</strong> DND Agro</li>
+            <li><strong>Foco:</strong> Gestão de negócios rurais com foco em vendas</li>
+            <li><strong>Atendimento:</strong> Presencial e remoto conforme a região</li>
+          </ul>
+        </div>
+
+        <form id="contactForm">
+          <div>
+            <label for="nome">Seu Nome</label>
+            <input type="text" id="nome" name="nome" required placeholder="Ex.: João Pereira" />
+          </div>
+          <div>
+            <label for="propriedade">Propriedade / Cidade-UF</label>
+            <input type="text" id="propriedade" name="propriedade" required placeholder="Ex.: Fazenda Boa Vista — Maringá/PR" />
+          </div>
+          <div>
+            <label for="segmento">Principal Atividade / Produto</label>
+            <select id="segmento" name="segmento">
+              <option value="Grãos e Lavouras">Grãos e Lavouras</option>
+              <option value="Pecuária / Corte / Leite">Pecuária / Corte / Leite</option>
+              <option value="Hortifrúti / Produção Intensiva">Hortifrúti / Produção Intensiva</option>
+              <option value="Agroindústria / Cooperativa">Agroindústria / Cooperativa</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div>
+            <label for="mensagem">Principal Desafio Comercial</label>
+            <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Ex.: Dependemos de poucos compradores e precisamos ampliar canais e margem."></textarea>
+          </div>
+          <button type="submit" class="btn-agro">Enviar Solicitação</button>
+          <div class="form-status" id="contactStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de Login / Cadastro Real -->
+  <div class="modal-backdrop" id="cadastroModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="modalTitle">Login &amp; Cadastro Rural</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Fechar janela">✕</button>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <form id="cadastroForm">
+        <input type="hidden" id="cadastroTipo" name="cadastroTipo" value="cnpj" />
+
+        <div id="dynamicFields"></div>
+
+        <div>
+          <label for="cadResponsavel">Nome do Produtor / Responsável</label>
+          <input type="text" id="cadResponsavel" name="cadResponsavel" required placeholder="Nome completo do responsável" />
+        </div>
+
+        <div>
+          <label for="cadContato">Telefone / WhatsApp ou E-mail</label>
+          <input type="text" id="cadContato" name="cadContato" required placeholder="(44) 99999-9999 ou email@exemplo.com" />
+        </div>
+
+        <button type="submit" class="btn-terracotta">Confirmar Login e Salvar Dados</button>
+        <div class="form-status" id="cadastroStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p><strong>DND AGRO</strong> — Gestão Comercial &amp; Escoamento para Propriedades Rurais</p>
+    </div>
+  </footer>
+
+  <script>
+    const SESSION_KEY = 'dnd_agro_session_v1';
+    const RECORDS_KEY = 'dnd_agro_records_v1';
+
+    const cadastrosDropdown = document.getElementById('cadastrosDropdown');
+    const cadastrosBtn = document.getElementById('cadastrosBtn');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const headerAuthArea = document.getElementById('headerAuthArea');
+
+    const modal = document.getElementById('cadastroModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const cadastroTipo = document.getElementById('cadastroTipo');
+    const dynamicFields = document.getElementById('dynamicFields');
+    const cadastroForm = document.getElementById('cadastroForm');
+    const cadastroStatus = document.getElementById('cadastroStatus');
+
+    const recordsTableBody = document.getElementById('recordsTableBody');
+    const totalRegistrosCount = document.getElementById('totalRegistrosCount');
+
+    function getSession() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY)) || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function setSession(data) {
+      if (data) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(data));
+      } else {
+        localStorage.removeItem(SESSION_KEY);
+      }
+      renderAuthHeader();
+      prefillContactFromSession();
+    }
+
+    function getRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(RECORDS_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function addRecord(record) {
+      const list = getRecords();
+      list.unshift(record);
+      localStorage.setItem(RECORDS_KEY, JSON.stringify(list));
+      renderRecordsTable();
+    }
+
+    function renderAuthHeader() {
+      const session = getSession();
+      const mobileBtnHtml = `<button type="button" class="menu-toggle" id="mobileMenuBtnDynamic" aria-expanded="false">☰ Menu</button>`;
+
+      if (!session) {
+        headerAuthArea.innerHTML = `
+          <button type="button" class="btn-agro" data-open-modal="cnpj">Fazer Login / Cadastrar</button>
+          ${mobileBtnHtml}
+        `;
+      } else {
+        const initials = (session.responsavel || 'U')
+          .split(' ')
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(p => p[0].toUpperCase())
+          .join('');
+
+        headerAuthArea.innerHTML = `
+          <div class="user-status-chip" title="Usuário logado via ${session.tipo.toUpperCase()}">
+            <span class="user-avatar-icon">${initials}</span>
+            <span><span class="online-dot"></span> ${session.responsavel} • <strong>${session.tipo.toUpperCase()}</strong></span>
+            <button type="button" class="btn-logout" id="logoutBtn">Sair</button>
+          </div>
+          ${mobileBtnHtml}
+        `;
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+          setSession(null);
+        });
+      }
+
+      document.querySelectorAll('#headerAuthArea [data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openCadastroModal(btn.getAttribute('data-open-modal')));
+      });
+
+      const dynMobileBtn = document.getElementById('mobileMenuBtnDynamic');
+      if (dynMobileBtn) {
+        dynMobileBtn.addEventListener('click', () => {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          dynMobileBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    }
+
+    function prefillContactFromSession() {
+      const session = getSession();
+      if (!session) return;
+      const nomeInput = document.getElementById('nome');
+      const propInput = document.getElementById('propriedade');
+      if (nomeInput && !nomeInput.value) nomeInput.value = session.responsavel || '';
+      if (propInput && !propInput.value) propInput.value = session.resumoLocal || '';
+    }
+
+    function renderRecordsTable() {
+      const records = getRecords();
+      totalRegistrosCount.textContent = String(records.length);
+
+      if (!records.length) {
+        recordsTableBody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; color: var(--soil-muted);">Nenhum cadastro registrado ainda.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      recordsTableBody.innerHTML = records.map(r => `
+        <tr>
+          <td>${r.dataHora}</td>
+          <td><strong>${r.tipo.toUpperCase()}</strong></td>
+          <td>${escapeHtml(r.responsavel)}</td>
+          <td><code>${escapeHtml(r.documento)}</code></td>
+          <td>${escapeHtml(r.resumoLocal)}</td>
+          <td>${escapeHtml(r.contato)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Validação e busca real de CNPJ via BrasilAPI
+    function cleanDigits(val) {
+      return String(val || '').replace(/\D/g, '');
+    }
+
+    function isValidCnpjFormat(cnpjDigits) {
+      if (cnpjDigits.length !== 14 || /^(\d)\1{13}$/.test(cnpjDigits)) return false;
+      const calc = (base, weights) => {
+        const sum = base.split('').reduce((acc, d, idx) => acc + Number(d) * weights[idx], 0);
+        const rem = sum % 11;
+        return rem < 2 ? 0 : 11 - rem;
+      };
+      const w1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+      const w2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+      const d1 = calc(cnpjDigits.slice(0, 12), w1);
+      const d2 = calc(cnpjDigits.slice(0, 13), w2);
+      return Number(cnpjDigits[12]) === d1 && Number(cnpjDigits[13]) === d2;
+    }
+
+    async function buscarDadosCnpj() {
+      const cnpjInput = document.getElementById('cnpjNumero');
+      const statusEl = document.getElementById('lookupStatus');
+      const digits = cleanDigits(cnpjInput.value);
+
+      if (!isValidCnpjFormat(digits)) {
+        statusEl.textContent = 'CNPJ inválido. Verifique os 14 dígitos.';
+        statusEl.classList.add('form-error');
+        return;
+      }
+
+      statusEl.textContent = 'Consultando dados públicos do CNPJ...';
+      statusEl.classList.remove('form-error');
+
+      try {
+        const res = await fetch(`https://brasilapi.com.br/api/cnpj/v1/${digits}`);
+        if (!res.ok) throw new Error('CNPJ não encontrado na base pública');
+        const data = await res.json();
+
+        const razaoInput = document.getElementById('razaoSocial');
+        const localInput = document.getElementById('localCnpj');
+        const sitInput = document.getElementById('situacaoCnpj');
+        const respInput = document.getElementById('cadResponsavel');
+
+        if (razaoInput) razaoInput.value = data.razao_social || data.nome_fantasia || '';
+        if (localInput) localInput.value = `${data.municipio || ''} - ${data.uf || ''}`.trim();
+        if (sitInput) sitInput.value = data.descricao_situacao_cadastral || 'Ativa';
+        if (respInput && !respInput.value && Array.isArray(data.qsa) && data.qsa[0]?.nome_socio) {
+          respInput.value = data.qsa[0].nome_socio;
+        }
+
+        statusEl.textContent = `Dados transferidos: ${data.razao_social || digits} (${data.uf || ''})`;
+      } catch (err) {
+        statusEl.textContent = 'Não foi possível consultar automaticamente agora. Você pode preencher manualmente ou tentar novamente.';
+        statusEl.classList.add('form-error');
+      }
+    }
+
+    const modalConfigs = {
+      cnpj: {
+        title: 'Login & Cadastro por CNPJ (Dados Reais)',
+        desc: 'Digite um CNPJ válido de 14 dígitos e clique em "Buscar CNPJ" para transferir os dados públicos da empresa.',
+        fields: `
+          <div>
+            <label for="cnpjNumero">CNPJ (14 dígitos)</label>
+            <div class="inline-lookup">
+              <input type="text" id="cnpjNumero" name="cnpjNumero" required placeholder="00.000.000/0000-00" />
+              <button type="button" class="btn-outline" id="btnBuscarCnpj">Buscar CNPJ</button>
+            </div>
+            <div class="form-status" id="lookupStatus" style="margin-top: 6px;"></div>
+          </div>
+          <div>
+            <label for="razaoSocial">Razão Social / Nome Fantasia</label>
+            <input type="text" id="razaoSocial" name="razaoSocial" required placeholder="Preenchido automaticamente ou informe" />
+          </div>
+          <div>
+            <label for="localCnpj">Município / UF</label>
+            <input type="text" id="localCnpj" name="localCnpj" required placeholder="Ex.: Maringá - PR" />
+          </div>
+          <div>
+            <label for="situacaoCnpj">Situação Cadastral</label>
+            <input type="text" id="situacaoCnpj" name="situacaoCnpj" readonly placeholder="Consultado na Receita/API" />
+          </div>
+        `
+      },
+      car: {
+        title: 'Login & Cadastro por CAR',
+        desc: 'Informe o código real do Cadastro Ambiental Rural (CAR), área produtiva e localização da propriedade.',
+        fields: `
+          <div>
+            <label for="codigoCar">Código do CAR</label>
+            <input type="text" id="codigoCar" name="codigoCar" required pattern="[A-Za-z]{2}-[0-9]{7}-[A-Za-z0-9]{10,}" placeholder="Ex.: PR-4115200-1A2B3C4D5E6F7G8H9I0J" />
+          </div>
+          <div>
+            <label for="areaCar">Área Produtiva (ha)</label>
+            <input type="text" id="areaCar" name="areaCar" required placeholder="Ex.: 120 ha" />
+          </div>
+          <div>
+            <label for="municipioCar">Município / UF</label>
+            <input type="text" id="municipioCar" name="municipioCar" required placeholder="Ex.: Sarandi - PR" />
+          </div>
+        `
+      },
+      pronaf: {
+        title: 'Login & Cadastro PRONAF',
+        desc: 'Informe o número real da DAP ou CAF e a linha de enquadramento da agricultura familiar.',
+        fields: `
+          <div>
+            <label for="dapCaf">Número DAP / CAF (mín. 6 caracteres)</label>
+            <input type="text" id="dapCaf" name="dapCaf" required minlength="6" placeholder="Número oficial da DAP ou CAF" />
+          </div>
+          <div>
+            <label for="enquadramentoPronaf">Linha / Grupo PRONAF</label>
+            <input type="text" id="enquadramentoPronaf" name="enquadramentoPronaf" required placeholder="Ex.: Mais Alimentos, Custeio, Grupo B" />
+          </div>
+          <div>
+            <label for="localPronaf">Comunidade / Município - UF</label>
+            <input type="text" id="localPronaf" name="localPronaf" required placeholder="Ex.: Água Boa — Cianorte/PR" />
+          </div>
+        `
+      },
+      outras: {
+        title: 'Outras Opções de Login / Cadastro',
+        desc: 'Cadastre usando outra identificação real (ITR, CCIR, CPF ou Matrícula do Imóvel).',
+        fields: `
+          <div>
+            <label for="tipoOutro">Modalidade / Documento</label>
+            <select id="tipoOutro" name="tipoOutro" required>
+              <option value="CCIR">CCIR (INCRA)</option>
+              <option value="ITR">NIRF / ITR</option>
+              <option value="CPF">CPF do Produtor</option>
+              <option value="MATRICULA">Matrícula do Imóvel</option>
+            </select>
+          </div>
+          <div>
+            <label for="valorOutro">Número do Documento / Identificação</label>
+            <input type="text" id="valorOutro" name="valorOutro" required minlength="5" placeholder="Informe o número oficial" />
+          </div>
+          <div>
+            <label for="localOutro">Propriedade / Município - UF</label>
+            <input type="text" id="localOutro" name="localOutro" required placeholder="Ex.: Fazenda Santo Antônio — PR" />
+          </div>
+        `
+      }
+    };
+
+    function openCadastroModal(type) {
+      const cfg = modalConfigs[type] || modalConfigs.cnpj;
+      cadastroTipo.value = type;
+      modalTitle.textContent = cfg.title;
+      modalDesc.textContent = cfg.desc;
+      dynamicFields.innerHTML = cfg.fields;
+      cadastroStatus.textContent = '';
+      cadastroStatus.classList.remove('form-error');
+      cadastroForm.reset();
+      cadastroTipo.value = type;
+      modal.classList.add('open');
+      cadastrosDropdown.classList.remove('open');
+      mobileDrawer.classList.remove('open');
+
+      const btnBuscar = document.getElementById('btnBuscarCnpj');
+      if (btnBuscar) {
+        btnBuscar.addEventListener('click', buscarDadosCnpj);
+      }
+    }
+
+    function closeCadastroModal() {
+      modal.classList.remove('open');
+    }
+
+    cadastrosBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = cadastrosDropdown.classList.toggle('open');
+      cadastrosBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!cadastrosDropdown.contains(e.target)) {
+        cadastrosDropdown.classList.remove('open');
+        cadastrosBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => openCadastroModal(btn.getAttribute('data-open-modal')));
+    });
+
+    modalCloseBtn.addEventListener('click', closeCadastroModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeCadastroModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeCadastroModal();
+    });
+
+    cadastroForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const tipo = cadastroTipo.value;
+      const responsavel = document.getElementById('cadResponsavel').value.trim();
+      const contato = document.getElementById('cadContato').value.trim();
+
+      let documento = '';
+      let resumoLocal = '';
+      let detalhesExtras = {};
+
+      if (tipo === 'cnpj') {
+        const digits = cleanDigits(document.getElementById('cnpjNumero').value);
+        if (!isValidCnpjFormat(digits)) {
+          cadastroStatus.textContent = 'Informe um CNPJ válido de 14 dígitos.';
+          cadastroStatus.classList.add('form-error');
+          return;
+        }
+        documento = digits;
+        const razao = document.getElementById('razaoSocial').value.trim();
+        const local = document.getElementById('localCnpj').value.trim();
+        const sit = document.getElementById('situacaoCnpj').value.trim();
+        resumoLocal = `${razao} (${local})${sit ? ' • ' + sit : ''}`;
+        detalhesExtras = { razaoSocial: razao, local, situacao: sit };
+      } else if (tipo === 'car') {
+        documento = document.getElementById('codigoCar').value.trim().toUpperCase();
+        const area = document.getElementById('areaCar').value.trim();
+        const mun = document.getElementById('municipioCar').value.trim();
+        resumoLocal = `${mun} • Área: ${area}`;
+        detalhesExtras = { area, municipio: mun };
+      } else if (tipo === 'pronaf') {
+        documento = document.getElementById('dapCaf').value.trim();
+        const linha = document.getElementById('enquadramentoPronaf').value.trim();
+        const loc = document.getElementById('localPronaf').value.trim();
+        resumoLocal = `${loc} • ${linha}`;
+        detalhesExtras = { linha, local: loc };
+      } else {
+        const subTipo = document.getElementById('tipoOutro').value;
+        documento = `${subTipo}: ${document.getElementById('valorOutro').value.trim()}`;
+        resumoLocal = document.getElementById('localOutro').value.trim();
+        detalhesExtras = { subTipo };
+      }
+
+      const record = {
+        id: 'reg_' + Date.now(),
+        dataHora: new Date().toLocaleString('pt-BR'),
+        tipo,
+        responsavel,
+        documento,
+        resumoLocal,
+        contato,
+        ...detalhesExtras
+      };
+
+      addRecord(record);
+      setSession(record);
+
+      cadastroStatus.classList.remove('form-error');
+      cadastroStatus.textContent = `Login realizado com sucesso como ${responsavel} (${tipo.toUpperCase()}). Dados salvos no painel.`;
+      setTimeout(closeCadastroModal, 900);
+    });
+
+    // Exige login prévio para enviar contato e vincula os dados da sessão
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const contactStatus = document.getElementById('contactStatus');
+      const session = getSession();
+
+      if (!session) {
+        contactStatus.textContent = 'Faça login (CAR, PRONAF ou CNPJ) antes de enviar a solicitação.';
+        contactStatus.classList.add('form-error');
+        openCadastroModal('cnpj');
+        return;
+      }
+
+      const nome = document.getElementById('nome').value.trim();
+      const propriedade = document.getElementById('propriedade').value.trim();
+      const segmento = document.getElementById('segmento').value;
+      const mensagem = document.getElementById('mensagem').value.trim();
+
+      addRecord({
+        id: 'lead_' + Date.now(),
+        dataHora: new Date().toLocaleString('pt-BR'),
+        tipo: `CONTATO (${session.tipo.toUpperCase()})`,
+        responsavel: nome,
+        documento: session.documento,
+        resumoLocal: `${propriedade} • ${segmento} — "${mensagem}"`,
+        contato: session.contato
+      });
+
+      contactStatus.classList.remove('form-error');
+      contactStatus.textContent = 'Solicitação registrada com seus dados de login e salva no painel.';
+      e.target.reset();
+      prefillContactFromSession();
+    });
+
+    // Exportação dos registros para você ter acesso aos dados
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(getRecords(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cadastros-dnd-agro.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = getRecords();
+      if (!rows.length) return;
+      const headers = ['dataHora', 'tipo', 'responsavel', 'documento', 'resumoLocal', 'contato'];
+      const csv = [
+        headers.join(';'),
+        ...rows.map(r => headers.map(h => `"${String(r[h] || '').replace(/"/g, '""')}"`).join(';'))
+      ].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cadastros-dnd-agro.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderAuthHeader();
+    renderRecordsTable();
+    prefillContactFromSession();
+  </script>
+</body>
+</html>
