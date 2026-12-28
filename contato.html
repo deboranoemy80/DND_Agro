@@ -1,0 +1,25 @@
+  <section class="page-section">
+    <div class="container" style="max-width:720px;">
+      <div class="section-head">
+        <span class="kicker">Diagnóstico Comercial</span>
+        <h2>Fale com a DND Agro</h2>
+        <p>Requer login prévio (CAR, PRONAF ou CNPJ) para vincular sua solicitação.</p>
+      </div>
+      <form class="form-card" id="contactForm">
+        <div class="field"><label for="contatoNome">Seu Nome</label><input type="text" id="contatoNome" required /></div>
+        <div class="field"><label for="contatoProp">Propriedade / Cidade-UF</label><input type="text" id="contatoProp" required /></div>
+        <div class="field">
+          <label for="contatoSeg">Segmento</label>
+          <select id="contatoSeg">
+            <option value="Grãos e Lavouras">Grãos e Lavouras</option>
+            <option value="Pecuária">Pecuária / Corte / Leite</option>
+            <option value="Hortifrúti">Hortifrúti</option>
+            <option value="Agroindústria">Agroindústria / Cooperativa</option>
+          </select>
+        </div>
+        <div class="field"><label for="contatoMsg">Desafio Comercial</label><textarea id="contatoMsg" rows="4" required></textarea></div>
+        <button type="submit" class="btn-gold">Enviar Solicitação</button>
+        <div class="status-msg" id="contactStatus"></div>
+      </form>
+    </div>
+  </section>
