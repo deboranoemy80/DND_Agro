@@ -1,14 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Como Trabalhamos — DND Agro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="top-line-bar" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">DND</span>
+        <span><span class="brand-name">DND AGRO</span><span class="brand-sub">Gestão &amp; Escoamento</span></span>
+      </a>
+      <nav class="desktop-nav">
+        <a href="gargalos.html">Gargalos</a>
+        <a href="atuacao.html">Atuação</a>
+        <a href="metodo.html" class="active">Como funciona</a>
+        <div class="dropdown" id="cadDropdown">
+          <button type="button" class="drop-btn" id="cadDropBtn">Cadastros ▾</button>
+          <div class="dropdown-panel">
+            <button type="button" data-open-modal="car"><span>CAR</span><span>Ambiental</span></button>
+            <button type="button" data-open-modal="pronaf"><span>PRONAF</span><span>Familiar</span></button>
+            <button type="button" data-open-modal="cnpj"><span>CNPJ</span><span>Empresa</span></button>
+            <button type="button" data-open-modal="outras"><span>Outras</span><span>+ Opções</span></button>
+            <a href="cadastros.html"><span>Central de Cadastros</span><span>→</span></a>
+          </div>
+        </div>
+        <a href="contato.html">Contato</a>
+      </nav>
+      <div class="header-right" id="headerAuth"></div>
+    </div>
+  </header>
+
   <section class="page-section">
     <div class="container">
       <div class="section-head">
         <span class="kicker">Passo a Passo</span>
         <h2>Como trabalhamos na propriedade</h2>
+        <p>Quatro etapas práticas para alinhar produção, margem e escoamento.</p>
       </div>
       <div class="cards-4">
-        <article class="feature-card"><div class="icon-box">I</div><h3>Levantamento</h3><p>Matriz produtiva, custos, gargalos e histórico de vendas.</p></article>
-        <article class="feature-card"><div class="icon-box">II</div><h3>Plano Comercial</h3><p>Canais prioritários, metas de escoamento e precificação.</p></article>
-        <article class="feature-card"><div class="icon-box">III</div><h3>Execução</h3><p>Apoio em negociações, propostas e rotina de fechamento.</p></article>
-        <article class="feature-card"><div class="icon-box">IV</div><h3>Revisão Contínua</h3><p>Ajustes conforme safra, demanda de mercado e caixa.</p></article>
+        <article class="feature-card">
+          <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=80" alt="Levantamento da propriedade">
+          <div class="icon-box">I</div>
+          <h3>Levantamento</h3>
+          <p>Matriz produtiva, custos, gargalos e histórico de vendas.</p>
+        </article>
+        <article class="feature-card">
+          <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=900&q=80" alt="Plano comercial">
+          <div class="icon-box">II</div>
+          <h3>Plano Comercial</h3>
+          <p>Canais prioritários, metas de escoamento e precificação.</p>
+        </article>
+        <article class="feature-card">
+          <img src="https://images.unsplash.com/photo-1500937359354-96e9949f2cf6?auto=format&fit=crop&w=900&q=80" alt="Execução comercial">
+          <div class="icon-box">III</div>
+          <h3>Execução</h3>
+          <p>Apoio em negociações, propostas e rotina de fechamento.</p>
+        </article>
+        <article class="feature-card">
+          <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=900&q=80" alt="Revisão contínua">
+          <div class="icon-box">IV</div>
+          <h3>Revisão Contínua</h3>
+          <p>Ajustes conforme safra, demanda de mercado e caixa.</p>
+        </article>
       </div>
     </div>
   </section>
+
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="modalTitle">Login &amp; Cadastro</h3><button type="button" class="modal-close" id="modalClose">✕</button></div>
+      <p id="modalDesc" style="margin-bottom:14px; color:var(--ink-muted);"></p>
+      <form id="authForm">
+        <input type="hidden" id="modalTipo" value="cnpj" />
+        
