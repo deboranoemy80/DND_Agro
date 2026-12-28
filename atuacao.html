@@ -1,3 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atuação — DND Agro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="top-line-bar" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">DND</span>
+        <span><span class="brand-name">DND AGRO</span><span class="brand-sub">Gestão &amp; Escoamento</span></span>
+      </a>
+      <nav class="desktop-nav">
+        <a href="gargalos.html">Gargalos</a>
+        <a href="atuacao.html" class="active">Atuação</a>
+        <a href="metodo.html">Como funciona</a>
+        <div class="dropdown" id="cadDropdown">
+          <button type="button" class="drop-btn" id="cadDropBtn">Cadastros ▾</button>
+          <div class="dropdown-panel">
+            <button type="button" data-open-modal="car"><span>CAR</span><span>Ambiental</span></button>
+            <button type="button" data-open-modal="pronaf"><span>PRONAF</span><span>Familiar</span></button>
+            <button type="button" data-open-modal="cnpj"><span>CNPJ</span><span>Empresa</span></button>
+            <button type="button" data-open-modal="outras"><span>Outras</span><span>+ Opções</span></button>
+            <a href="cadastros.html"><span>Central de Cadastros</span><span>→</span></a>
+          </div>
+        </div>
+        <a href="contato.html">Contato</a>
+      </nav>
+      <div class="header-right" id="headerAuth"></div>
+    </div>
+  </header>
+
   <section class="page-section">
     <div class="container">
       <div class="section-head">
@@ -27,3 +67,30 @@
       </div>
     </div>
   </section>
+
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="modalTitle">Login &amp; Cadastro</h3><button type="button" class="modal-close" id="modalClose">✕</button></div>
+      <p id="modalDesc" style="margin-bottom:14px; color:var(--ink-muted);"></p>
+      <form id="authForm">
+        <input type="hidden" id="modalTipo" value="cnpj" />
+        <div id="modalFields"></div>
+        <div class="field"><label for="cadResp">Responsável</label><input type="text" id="cadResp" required /></div>
+        <div class="field"><label for="cadContato">WhatsApp / E-mail</label><input type="text" id="cadContato" required /></div>
+        <button type="submit" class="btn-gold">Entrar e Salvar</button>
+        <div class="status-msg" id="modalStatus"></div>
+      </form>
+    </div>
+  </div>
+
+  <a id="waFloat" class="wa-float" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <nav class="mobile-bottom-nav" aria-label="Navegação mobile">
+    <a href="index.html">Início</a>
+    <a href="atuacao.html" class="active">Atuação</a>
+    <button type="button" data-open-modal="cnpj">Login</button>
+    <a href="contato.html">Contato</a>
+  </nav>
+  <footer><div class="container"><p><strong>DND AGRO</strong> — Gestão Comercial &amp; Escoamento Rural</p></div></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
